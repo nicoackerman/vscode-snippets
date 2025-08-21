@@ -1,0 +1,118 @@
+{
+  "Flask App Base": {
+    "prefix": "flask-base",
+    "body": [
+      "from flask import Flask, render_template, request, redirect, url_for",
+      "app = Flask(__name__)",
+      "",
+      "@app.route('/')",
+      "def home():",
+      "    return render_template('index.html', name=\"Student UDI\")",
+      "",
+      "if __name__ == '__main__':",
+      "    app.run(debug=True)"
+    ],
+    "description": "Flask base application with initial route"
+  },
+
+  "Flask Users Route": {
+    "prefix": "flask-route",
+    "body": [
+      "@app.route('/$1')",
+      "def $2():",
+      "    return render_template('$3)"
+    ],
+    "description": "creates a Flask route"
+  },
+
+  "Flask Base HTML": {
+    "prefix": "flask-base-html",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"en\">",
+      "<head>",
+      "    <meta charset=\"UTF-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "    <title>{% block title %}My Flask Site{% endblock %}</title>",
+      "    ",
+      "    <!-- Bootstrap CSS -->",
+      "    <link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css\" rel=\"stylesheet\">",
+      "    ",
+      "    <!-- Custom styles -->",
+      "    <link rel=\"stylesheet\" href=\"{{ url_for('static', filename='styles.css') }}\">",
+      "</head>",
+      "<body class=\"d-flex flex-column min-vh-100\">",
+      "",
+      "    <header class=\"bg-primary text-white py-3\">",
+      "        <div class=\"container text-center\">",
+      "            <h1 class=\"display-5\">My Flask Application</h1>",
+      "        </div>",
+      "    </header>",
+      "",
+      "    <main class=\"flex-fill py-4\">",
+      "        <div class=\"container\">",
+      "            {% block content %}{% endblock %}",
+      "        </div>",
+      "    </main>",
+      "",
+      "    <footer class=\"bg-dark text-white text-center py-3 mt-auto\">",
+      "        <div class=\"container\">",
+      "            <p class=\"mb-0\">&copy; 2025 My Flask Application. All rights reserved.</p>",
+      "        </div>",
+      "    </footer>",
+      "",
+      "    <!-- Bootstrap JS -->",
+      "    <script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js\"></script>",
+      "</body>",
+      "</html>"
+    ],
+    "description": "Base HTML template for Flask with Bootstrap"
+  },
+
+  "Flask Jinja for Block": {
+    "prefix": "flask-for-block",
+    "body": ["{% for $1 in $2 %}", "  <li>{{ $1 }}</li>", "{% endfor %}"],
+    "description": "Jinja for loop block"
+  },
+
+  "Flask Jinja if Block": {
+    "prefix": "flask-if-block",
+    "body": ["{% if users %}", "  $1", "{% else %}", "  $2", "{% endif %}"],
+    "description": "Jinja if/else block"
+  },
+
+  "Flask Jinja Block": {
+    "prefix": "flask-block",
+    "body": ["{% block $1 %}$2{% endblock %}"],
+    "description": "Jinja template block"
+  },
+
+  "Flask Jinja string": {
+    "prefix": "flask-string",
+    "body": ["{% $1 %}"],
+    "description": "Jinja statement"
+  },
+
+  "Flask Form Bootstrap": {
+    "prefix": "flask-form",
+    "body": [
+      "<form method=\"POST\">",
+      "     <div class=\"mb-2\">",
+      "          <label for=\"name\">Name:</label>",
+      "          <input required class=\"form-control\" type=\"text\" name=\"name\" placeholder=\"your name\">",
+      "     </div>",
+      "     <div class=\"mb-2\">",
+      "          <label class=\"form-label\" for=\"age\">Age:</label>",
+      "          <input required class=\"form-control\" type=\"number\" name=\"age\" min=\"0\" placeholder=\"your age\">",
+      "     </div>",
+      "     <div class=\"mb-2\">",
+      "          <label class=\"form-label\" for=\"email\">Email:</label>",
+      "          <input required class=\"form-control\" type=\"email\" name=\"email\" placeholder=\"your email\">",
+      "     </div>",
+      "  ",
+      "     <button class=\"btn btn-primary\" type=\"submit\">Submit</button>",
+      "</form>"
+    ],
+    "description": "Bootstrap form ready to use in Flask"
+  }
+}
