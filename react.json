@@ -1,0 +1,90 @@
+{
+  "Arrow function": {
+    "prefix": "aar",
+    "body": ["const $1 = async ($2) => {", "  $3", "}"]
+  },
+  "Console Log": {
+    "prefix": "cl",
+    "body": ["console.log($1);"]
+  },
+  "React useState": {
+    "prefix": "us",
+    "body": ["const [$1, set$2] = useState($3);"]
+  },
+  "React useEffect": {
+    "prefix": "ue",
+    "body": ["useEffect(() => {", "  $1", "}, [$2]);"]
+  },
+  "React useCallback": {
+    "prefix": "ucb",
+    "body": ["useCallback(() => {", "  $1", "}, [$2]);"]
+  },
+  "React useMemo": {
+    "prefix": "umm",
+    "body": ["useMemo(() => {", "  $1", "}, [$2]);"]
+  },
+  "Typescript Interface": {
+    "prefix": "ti",
+    "body": ["interface $1Props {", "  $2", "}", ""]
+  },
+  "Async React Function Component": {
+    "prefix": "arfc",
+    "body": [
+      "const $1 = async () => {",
+      "  return (",
+      "    <>$2</>",
+      "  );",
+      "}",
+      "",
+      "export default $1;"
+    ]
+  },
+  "Async React Function Component with Props": {
+    "prefix": "arfcp",
+    "body": [
+      "interface $1Props {}",
+      "",
+      "const $1 = async ({}: $1Props) => {",
+      "  return (",
+      "    <>$2</>",
+      "  );",
+      "}",
+      "",
+      "export default $1;"
+    ]
+  },
+  "React Function Component": {
+    "prefix": "rfc",
+    "body": [
+      "export default function $1({$2}: {$2}) {",
+      "  return (",
+      "    <>$3</>",
+      "  );",
+      "}",
+      ""
+    ]
+  },
+  "React Function Component with Props": {
+    "prefix": "rfcp",
+    "body": [
+      "interface $1Props {",
+      " $2",
+      "}",
+      "",
+      "export default function $1({}: $1Props) {",
+      "  return (",
+      "    <>$3</>",
+      "  );",
+      "}",
+      ""
+    ]
+  },
+  "Use zustand store": {
+    "prefix": "zs",
+    "body": ["const $2: $3 = $1(", "  (state) => state.$2,", ");"]
+  },
+  "use props": {
+    "prefix": "up",
+    "body": ["...props"]
+  }
+}
